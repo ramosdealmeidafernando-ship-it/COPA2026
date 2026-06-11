@@ -1,0 +1,553 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+#app{
+  width:100%;background:#071007;color:#fff;
+  font-family:'Barlow Condensed',sans-serif;
+  border-radius:10px;overflow:hidden;position:relative;
+}
+.bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 50% 50%,#0c220c 0%,#050e05 100%);}
+
+/* HEADER */
+.hdr{
+  position:relative;display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;padding:7px 12px;
+  background:rgba(0,0,0,0.65);border-bottom:1px solid rgba(255,255,255,0.07);gap:6px;
+}
+.tn{display:flex;align-items:center;gap:7px;}
+.tn.r{justify-content:flex-end;}
+.tflag{width:28px;height:20px;border-radius:2px;object-fit:cover;}
+.tname{font-size:20px;font-weight:900;letter-spacing:1px;text-transform:uppercase;line-height:1;}
+.tform{font-size:10px;color:rgba(255,255,255,0.35);letter-spacing:1px;}
+.sc-block{text-align:center;}
+.sc-num{font-size:32px;font-weight:900;letter-spacing:4px;line-height:1;}
+.sc-meta{font-size:9px;color:rgba(255,255,255,0.3);letter-spacing:1px;margin-top:2px;}
+.blv{background:#c0392b;color:#fff;font-size:8px;font-weight:800;padding:2px 5px;border-radius:2px;letter-spacing:1.5px;animation:blk 1.2s infinite;display:inline-block;}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* MAIN 3 columns */
+.main{position:relative;display:grid;grid-template-columns:1fr 200px 1fr;gap:4px;padding:6px;}
+
+/* PITCH SVG wrapper */
+.pitch-wrap{
+  position:relative;border-radius:8px;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+/* CENTER */
+.center-col{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.webcam-box{
+  width:100%;aspect-ratio:4/3;border-radius:7px;overflow:hidden;
+  border:1.5px solid rgba(255,255,255,0.1);background:#000;position:relative;
+}
+#wcvid{width:100%;height:100%;object-fit:cover;display:none;}
+.cam-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#0a0a0a;}
+.cam-ph-txt{font-size:9px;color:rgba(255,255,255,0.25);text-align:center;}
+.cam-btn{padding:5px 11px;background:rgba(76,175,80,.8);border:none;border-radius:4px;color:#fff;font-size:9px;font-weight:700;cursor:pointer;font-family:'Barlow Condensed',sans-serif;}
+.cam-btn:hover{background:#43a047;}
+.cam-live{position:absolute;bottom:4px;left:6px;font-size:8px;font-weight:700;color:rgba(255,255,255,.7);background:rgba(0,0,0,.55);padding:2px 5px;border-radius:3px;display:none;}
+
+.tabs{display:flex;gap:3px;width:100%;}
+.tab{flex:1;padding:4px 2px;border-radius:4px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:rgba(255,255,255,.45);font-size:9px;font-weight:800;cursor:pointer;text-align:center;transition:all .15s;letter-spacing:.5px;text-transform:uppercase;}
+.tab.active{background:#4caf50;border-color:#4caf50;color:#fff;}
+
+.srcs{display:flex;gap:3px;width:100%;}
+.src{flex:1;padding:3px 1px;border-radius:3px;text-align:center;font-size:8px;font-weight:800;letter-spacing:.3px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.03);color:rgba(255,255,255,.22);transition:all .3s;}
+.src.ok{color:#4caf50;border-color:rgba(76,175,80,.35);background:rgba(76,175,80,.07);}
+.src.winner{color:#fff;border-color:#4caf50;background:rgba(76,175,80,.18);}
+.src.err{color:rgba(255,100,100,.6);border-color:rgba(255,100,100,.2);}
+.src.ld{color:#ffd700;border-color:rgba(255,215,0,.3);animation:blk .8s infinite;}
+
+.cbar{width:100%;height:3px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden;}
+.cfill{height:100%;border-radius:2px;background:#4caf50;transition:width .5s;}
+
+.ticker{width:100%;background:rgba(255,215,0,.05);border:1px solid rgba(255,215,0,.13);border-radius:4px;padding:4px 6px;font-size:9px;color:rgba(255,215,0,.75);text-align:center;line-height:1.4;}
+
+.btns{display:flex;gap:3px;width:100%;}
+.ibtn{flex:1;padding:4px 1px;border-radius:4px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:rgba(255,255,255,.45);font-size:8px;font-weight:700;cursor:pointer;text-align:center;}
+.ibtn:hover{background:rgba(255,255,255,.09);}
+
+.statusbar{position:relative;display:flex;align-items:center;justify-content:space-between;padding:4px 10px;background:rgba(0,0,0,.5);border-top:1px solid rgba(255,255,255,.05);font-size:8px;color:rgba(255,255,255,.28);}
+.sdot{width:5px;height:5px;border-radius:50%;background:#4caf50;display:inline-block;margin-right:4px;animation:blk 2s infinite;}
+.sdot.err{background:#e33;animation:none;}
+.sdot.ld{background:#ffd700;}
+
+/* SEARCH */
+.sui{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;gap:11px;min-height:340px;}
+.sui h3{font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.85);}
+.sui p{font-size:10px;color:rgba(255,255,255,.32);text-align:center;}
+.sui input{width:100%;max-width:340px;padding:9px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#fff;font-size:12px;font-family:'Barlow Condensed',sans-serif;outline:none;}
+.sui input:focus{border-color:#4caf50;}
+.sui input::placeholder{color:rgba(255,255,255,.22);}
+.brow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;}
+.sui button{padding:8px 18px;background:#4caf50;border:none;border-radius:6px;color:#fff;font-size:11px;font-weight:800;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:.5px;}
+.sui button:hover{background:#43a047;}
+.bdemo{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14)!important;}
+#sstatus{font-size:9px;color:rgba(255,255,255,.32);min-height:13px;text-align:center;}
+
+.lov{position:absolute;inset:0;z-index:30;background:rgba(4,10,4,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:10px;}
+.spin{width:30px;height:30px;border:3px solid rgba(76,175,80,.12);border-top-color:#4caf50;border-radius:50%;animation:sp .8s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ltxt{font-size:10px;color:rgba(255,255,255,.5);}
+.lsub{font-size:8px;color:rgba(255,255,255,.28);}
+</style>
+
+<div id="app">
+<div class="bg"></div>
+
+<!-- SEARCH -->
+<div class="sui" id="sui">
+  <h3>Telao Live</h3>
+  <p>SofaScore · Transfermarkt · ESPN</p>
+  <input type="text" id="minput" placeholder="Ex: Brasil x Argentina Copa 2026" value="Brasil x Argentina Copa do Mundo 2026"/>
+  <div class="brow">
+    <button onclick="fetchMatch()">Buscar Escalacao</button>
+    <button class="bdemo" onclick="loadDemo()">Demo</button>
+  </div>
+  <div id="sstatus"></div>
+</div>
+
+<!-- MAIN -->
+<div id="main-ui" style="display:none;flex-direction:column;">
+  <div class="hdr">
+    <div class="tn">
+      <img id="fh" class="tflag" src="" alt=""/>
+      <div><div class="tname" id="hname">-</div><div class="tform" id="hform">-</div></div>
+    </div>
+    <div class="sc-block">
+      <div class="sc-num" id="score">0 x 0</div>
+      <div class="sc-meta">COPA DO MUNDO 2026 <span class="blv" id="lbadge">AO VIVO</span></div>
+    </div>
+    <div class="tn r">
+      <div style="text-align:right;"><div class="tname" id="aname">-</div><div class="tform" id="aform">-</div></div>
+      <img id="fa" class="tflag" src="" alt=""/>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- LEFT PITCH (home) -->
+    <div class="pitch-wrap" id="pitch-home">
+      <svg id="svg-home" viewBox="0 0 220 340" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+        <!-- pitch surface stripes -->
+        <rect width="220" height="340" fill="#0e2e0e"/>
+        <rect x="0" y="0" width="220" height="34" fill="#0c2a0c"/>
+        <rect x="0" y="68" width="220" height="34" fill="#0c2a0c"/>
+        <rect x="0" y="136" width="220" height="34" fill="#0c2a0c"/>
+        <rect x="0" y="204" width="220" height="34" fill="#0c2a0c"/>
+        <rect x="0" y="272" width="220" height="34" fill="#0c2a0c"/>
+        <!-- lines -->
+        <rect x="8" y="8" width="204" height="324" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>
+        <line x1="8" y1="170" x2="212" y2="170" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>
+        <circle cx="110" cy="170" r="28" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <circle cx="110" cy="170" r="2" fill="rgba(255,255,255,0.4)"/>
+        <!-- top penalty box -->
+        <rect x="44" y="8" width="132" height="52" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <rect x="72" y="8" width="76" height="22" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <circle cx="110" cy="48" r="2" fill="rgba(255,255,255,0.4)"/>
+        <!-- bottom penalty box -->
+        <rect x="44" y="280" width="132" height="52" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <rect x="72" y="310" width="76" height="22" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <circle cx="110" cy="292" r="2" fill="rgba(255,255,255,0.4)"/>
+        <!-- goal top -->
+        <rect x="87" y="3" width="46" height="8" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+        <!-- goal bottom -->
+        <rect x="87" y="329" width="46" height="8" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+        <!-- corner arcs -->
+        <path d="M8,8 Q16,8 16,16" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <path d="M212,8 Q204,8 204,16" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <path d="M8,332 Q16,332 16,324" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <path d="M212,332 Q204,332 204,324" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <!-- team label -->
+        <text x="110" y="185" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" font-weight="700" fill="rgba(255,255,255,0.15)" letter-spacing="2"></text>
+        <!-- players layer -->
+        <g id="home-dots"></g>
+      </svg>
+    </div>
+
+    <!-- CENTER -->
+    <div class="center-col">
+      <div class="webcam-box">
+        <video id="wcvid" autoplay playsinline muted></video>
+        <div class="cam-ph" id="camph">
+          <div style="font-size:22px;opacity:.28;">&#128247;</div>
+          <div class="cam-ph-txt">Sua webcam</div>
+          <button class="cam-btn" onclick="startCam()">Ativar Camera</button>
+        </div>
+        <div class="cam-live" id="clive">REC AO VIVO</div>
+      </div>
+      <div class="tabs">
+        <div class="tab active" id="tst" onclick="showTab('starters')">Titulares</div>
+        <div class="tab" id="tbn" onclick="showTab('bench')">Reservas</div>
+      </div>
+      <div class="srcs">
+        <div class="src" id="s-sofa">SOFA</div>
+        <div class="src" id="s-tm">TM</div>
+        <div class="src" id="s-espn">ESPN</div>
+      </div>
+      <div class="cbar"><div class="cfill" id="cfill" style="width:0%"></div></div>
+      <div class="ticker" id="ticker">-</div>
+      <div class="btns">
+        <div class="ibtn" id="autobtn" onclick="toggleAuto()">Auto ON</div>
+        <div class="ibtn" onclick="refreshMatch()">Atualizar</div>
+        <div class="ibtn" onclick="back()">Trocar</div>
+      </div>
+    </div>
+
+    <!-- RIGHT PITCH (away) -->
+    <div class="pitch-wrap" id="pitch-away">
+      <svg id="svg-away" viewBox="0 0 220 340" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+        <rect width="220" height="340" fill="#0e2e0e"/>
+        <rect x="0" y="0" width="220" height="34" fill="#0c2a0c"/>
+        <rect x="0" y="68" width="220" height="34" fill="#0c2a0c"/>
+        <rect x="0" y="136" width="220" height="34" fill="#0c2a0c"/>
+        <rect x="0" y="204" width="220" height="34" fill="#0c2a0c"/>
+        <rect x="0" y="272" width="220" height="34" fill="#0c2a0c"/>
+        <rect x="8" y="8" width="204" height="324" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>
+        <line x1="8" y1="170" x2="212" y2="170" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>
+        <circle cx="110" cy="170" r="28" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <circle cx="110" cy="170" r="2" fill="rgba(255,255,255,0.4)"/>
+        <rect x="44" y="8" width="132" height="52" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <rect x="72" y="8" width="76" height="22" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <circle cx="110" cy="48" r="2" fill="rgba(255,255,255,0.4)"/>
+        <rect x="44" y="280" width="132" height="52" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <rect x="72" y="310" width="76" height="22" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <circle cx="110" cy="292" r="2" fill="rgba(255,255,255,0.4)"/>
+        <rect x="87" y="3" width="46" height="8" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+        <rect x="87" y="329" width="46" height="8" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+        <path d="M8,8 Q16,8 16,16" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <path d="M212,8 Q204,8 204,16" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <path d="M8,332 Q16,332 16,324" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <path d="M212,332 Q204,332 204,324" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <g id="away-dots"></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="statusbar">
+    <span><span class="sdot" id="sdot"></span><span id="stxt">-</span></span>
+    <span id="stime">-</span>
+  </div>
+</div>
+
+<div class="lov" id="lov">
+  <div class="spin"></div>
+  <div class="ltxt" id="ltxt">Verificando fontes...</div>
+  <div class="lsub" id="lsub">SofaScore · Transfermarkt · ESPN</div>
+</div>
+</div>
+
+<script>
+const POS={GK:'GK',CB:'ZAG',LB:'LE',RB:'LD',CM:'MEI',CDM:'VOL',CAM:'MAT',
+  LM:'ME',RM:'MD',LW:'PE',RW:'PD',ST:'CA',CF:'CA',SS:'SA',WB:'ALA',DM:'VOL'};
+
+const FLAGS={
+  'brasil':'br','brazil':'br','argentina':'ar','france':'fr','franca':'fr',
+  'espanha':'es','spain':'es','alemanha':'de','germany':'de','portugal':'pt',
+  'holanda':'nl','netherlands':'nl','italia':'it','italy':'it','inglaterra':'gb',
+  'england':'gb','mexico':'mx','croacia':'hr','croatia':'hr','marrocos':'ma',
+  'morocco':'ma','uruguai':'uy','colombia':'co','chile':'cl','eua':'us',
+  'japao':'jp','coreia':'kr','canada':'ca','australia':'au','equador':'ec',
+  'belgica':'be','suica':'ch','polonia':'pl','dinamarca':'dk'
+};
+
+let matchData=null,currentQ='',activeTab='starters',autoOn=true;
+let rotT=null,refT=null;
+
+function flagUrl(n){
+  const k=(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const c=FLAGS[k]||k.replace(/\s+/g,'').substring(0,2);
+  return `https://flagcdn.com/28x21/${c}.png`;
+}
+function initials(n){return(n||'').split(' ').map(p=>p[0]).filter(Boolean).slice(0,2).join('').toUpperCase();}
+function hashCol(n,palette){const h=([...n||'']).reduce((a,c)=>a*31+c.charCodeAt(0),0);return palette[Math.abs(h)%palette.length];}
+
+// Formation layouts: returns array of [x,y] normalized 0-1 for each player slot
+// positions ordered: GK first, then def lines, mid lines, att lines (top-to-bottom = own goal to opp goal)
+function formationLayout(formation){
+  const f=(formation||'4-3-3').replace(/\s/g,'');
+  const parts=f.split('-').map(Number);
+  const rows=[[0.5,0.93]]; // GK at bottom
+  const ys=[0.78,0.62,0.46,0.30,0.16];
+  let yi=0;
+  parts.forEach(count=>{
+    const y=ys[yi++]||0.2;
+    for(let i=0;i<count;i++){
+      const x=(i+1)/(count+1);
+      rows.push([x,y]);
+    }
+  });
+  return rows;
+}
+
+function renderPitch(svgId, players, formation, color, isAway){
+  const g=document.getElementById(svgId);
+  if(!g)return;
+  g.innerHTML='';
+  const layout=formationLayout(formation);
+  const W=220,H=340;
+  const starters=players.filter(p=>p.starter!==false).slice(0,11);
+
+  starters.forEach((p,i)=>{
+    const pos=layout[i]||[0.5,0.5];
+    // if away, flip vertically
+    const rawY=isAway?1-pos[1]:pos[1];
+    const cx=Math.round(pos[0]*W);
+    const cy=Math.round(rawY*H);
+    const r=14;
+
+    // circle bg
+    const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    circle.setAttribute('cx',cx);circle.setAttribute('cy',cy);circle.setAttribute('r',r);
+    circle.setAttribute('fill',color);circle.setAttribute('opacity','0.92');
+    g.appendChild(circle);
+
+    // photo or initials
+    if(p.id){
+      const defs=document.createElementNS('http://www.w3.org/2000/svg','defs');
+      const clip=document.createElementNS('http://www.w3.org/2000/svg','clipPath');
+      clip.setAttribute('id',`cp-${svgId}-${i}`);
+      const cr=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      cr.setAttribute('cx',cx);cr.setAttribute('cy',cy);cr.setAttribute('r',r);
+      clip.appendChild(cr);defs.appendChild(clip);g.appendChild(defs);
+
+      const img=document.createElementNS('http://www.w3.org/2000/svg','image');
+      img.setAttribute('href',`https://api.sofascore.com/api/v1/player/${p.id}/image`);
+      img.setAttribute('x',cx-r);img.setAttribute('y',cy-r);
+      img.setAttribute('width',r*2);img.setAttribute('height',r*2);
+      img.setAttribute('clip-path',`url(#cp-${svgId}-${i})`);
+      img.setAttribute('preserveAspectRatio','xMidYMid slice');
+      g.appendChild(img);
+    } else {
+      const txt=document.createElementNS('http://www.w3.org/2000/svg','text');
+      txt.setAttribute('x',cx);txt.setAttribute('y',cy+4);
+      txt.setAttribute('text-anchor','middle');
+      txt.setAttribute('font-family','Barlow Condensed,sans-serif');
+      txt.setAttribute('font-size','9');txt.setAttribute('font-weight','800');
+      txt.setAttribute('fill','#fff');
+      txt.textContent=initials(p.name);
+      g.appendChild(txt);
+    }
+
+    // number badge
+    const nbg=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    const nw=14,nh=9;
+    nbg.setAttribute('x',cx+r-nw+2);nbg.setAttribute('y',cy-r-1);
+    nbg.setAttribute('width',nw);nbg.setAttribute('height',nh);
+    nbg.setAttribute('rx',3);nbg.setAttribute('fill','rgba(0,0,0,0.75)');
+    g.appendChild(nbg);
+
+    const ntxt=document.createElementNS('http://www.w3.org/2000/svg','text');
+    ntxt.setAttribute('x',cx+r-nw+2+nw/2);ntxt.setAttribute('y',cy-r-1+nh-1);
+    ntxt.setAttribute('text-anchor','middle');
+    ntxt.setAttribute('font-family','Barlow Condensed,sans-serif');
+    ntxt.setAttribute('font-size','7');ntxt.setAttribute('font-weight','800');
+    ntxt.setAttribute('fill','#fff');
+    ntxt.textContent=p.number||'';
+    g.appendChild(ntxt);
+
+    // name label below
+    const nlbg=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    const shortName=(p.name||'').split(' ').pop().substring(0,8);
+    const nlen=shortName.length*4.5+4;
+    nlbg.setAttribute('x',cx-nlen/2);nlbg.setAttribute('y',cy+r+1);
+    nlbg.setAttribute('width',nlen);nlbg.setAttribute('height',10);
+    nlbg.setAttribute('rx',2);nlbg.setAttribute('fill','rgba(0,0,0,0.7)');
+    g.appendChild(nlbg);
+
+    const nlbl=document.createElementNS('http://www.w3.org/2000/svg','text');
+    nlbl.setAttribute('x',cx);nlbl.setAttribute('y',cy+r+9);
+    nlbl.setAttribute('text-anchor','middle');
+    nlbl.setAttribute('font-family','Barlow Condensed,sans-serif');
+    nlbl.setAttribute('font-size','7');nlbl.setAttribute('font-weight','700');
+    nlbl.setAttribute('fill','rgba(255,255,255,0.9)');
+    nlbl.textContent=shortName;
+    g.appendChild(nlbl);
+  });
+}
+
+function showTab(tab){
+  activeTab=tab;
+  document.getElementById('tst').classList.toggle('active',tab==='starters');
+  document.getElementById('tbn').classList.toggle('active',tab==='bench');
+  if(!matchData)return;
+  const hp=tab==='starters'?matchData.home.starters:matchData.home.bench;
+  const ap=tab==='starters'?matchData.away.starters:matchData.away.bench;
+  renderPitch('home-dots',hp,matchData.home.formation,'#2e7d32',false);
+  renderPitch('away-dots',ap,matchData.away.formation,'#b71c1c',true);
+}
+
+function setSrc(id,state){document.getElementById('s-'+id).className='src '+state;}
+function setConf(p){document.getElementById('cfill').style.width=p+'%';}
+
+function applyData(data,si){
+  matchData=data;
+  document.getElementById('hname').textContent=data.home.name;
+  document.getElementById('aname').textContent=data.away.name;
+  document.getElementById('hform').textContent=data.home.formation||'';
+  document.getElementById('aform').textContent=data.away.formation||'';
+  document.getElementById('score').textContent=`${data.score.home} x ${data.score.away}`;
+  document.getElementById('lbadge').textContent=data.status||'AO VIVO';
+  document.getElementById('ticker').textContent=data.info||`${data.home.name} x ${data.away.name}`;
+  document.getElementById('fh').src=flagUrl(data.home.name);
+  document.getElementById('fa').src=flagUrl(data.away.name);
+  const s=si||{sofa:'ok',tm:'ok',espn:'ok',confidence:85};
+  setSrc('sofa',s.sofa||'ok');setSrc('tm',s.tm||'ok');setSrc('espn',s.espn||'ok');
+  setConf(s.confidence||85);
+  showTab(activeTab);
+  setStatus('ok',`Atualizado · ${data._source||'3 fontes'}`);
+  if(autoOn)startRot();
+}
+
+function setStatus(st,txt){
+  const d=document.getElementById('sdot');
+  d.className='sdot'+(st==='err'?' err':st==='ld'?' ld':'');
+  document.getElementById('stxt').textContent=txt;
+  document.getElementById('stime').textContent=new Date().toLocaleTimeString('pt-BR');
+}
+
+function startRot(){clearInterval(rotT);rotT=setInterval(()=>showTab(activeTab==='starters'?'bench':'starters'),7000);}
+function toggleAuto(){
+  autoOn=!autoOn;
+  const b=document.getElementById('autobtn');
+  b.textContent=autoOn?'Auto ON':'Auto OFF';
+  b.style.color=autoOn?'#4caf50':'rgba(255,255,255,.3)';
+  if(autoOn){startRot();if(matchData)setRefT();}else{clearInterval(rotT);clearInterval(refT);}
+}
+function setRefT(){clearInterval(refT);refT=setInterval(refreshMatch,120000);}
+
+async function callAPI(q,mode){
+  const full=mode!=='refresh';
+  const prompt=full?
+`Busque no SofaScore, Transfermarkt e ESPN a escalacao do jogo: "${q}".
+Retorne APENAS JSON valido sem markdown:
+{"home":{"name":"BRASIL","formation":"4-3-3","starters":[{"id":150013,"number":10,"name":"Neymar Jr","position":"LW"}],"bench":[{"id":284614,"number":12,"name":"Weverton","position":"GK","starter":false}]},"away":{"name":"ARGENTINA","formation":"4-3-3","starters":[...],"bench":[...]},"score":{"home":0,"away":0},"status":"PRE-JOGO","info":"Estadio - Competicao","_source":"SofaScore+TM+ESPN","_confidence":90,"_sofa_status":"ok","_tm_status":"ok","_espn_status":"ok"}
+Regras: id=ID real SofaScore de cada jogador. 11 titulares + min 7 reservas. Posicoes: GK CB LB RB CM CDM CAM LM RM LW RW ST CF WB DM.`
+:
+`Busque escalacao atualizada: "${q}". APENAS JSON: home(name,formation,starters[{id,number,name,position}],bench[]),away(...),score{home,away},status,info,_source,_confidence,_sofa_status,_tm_status,_espn_status.`;
+
+  const res=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:2500,
+      tools:[{type:'web_search_20250305',name:'web_search'}],
+      messages:[{role:'user',content:prompt}]})
+  });
+  const d=await res.json();
+  const txt=(d.content||[]).map(b=>b.type==='text'?b.text:'').join('');
+  const m=txt.match(/\{[\s\S]*\}/);
+  if(!m)throw new Error('Sem dados');
+  return JSON.parse(m[0]);
+}
+
+async function fetchMatch(){
+  const q=document.getElementById('minput').value.trim();
+  if(!q)return;
+  currentQ=q;
+  document.getElementById('sstatus').textContent='Consultando 3 fontes...';
+  document.getElementById('lov').style.display='flex';
+  document.getElementById('ltxt').textContent='SofaScore · Transfermarkt · ESPN';
+  document.getElementById('lsub').textContent='Cruzando dados...';
+  try{
+    const data=await callAPI(q,'full');
+    document.getElementById('sui').style.display='none';
+    document.getElementById('main-ui').style.display='flex';
+    document.getElementById('lov').style.display='none';
+    applyData(data,{sofa:data._sofa_status||'ok',tm:data._tm_status||'ok',espn:data._espn_status||'ok',confidence:data._confidence||85});
+    if(autoOn)setRefT();
+  }catch(e){
+    document.getElementById('lov').style.display='none';
+    document.getElementById('sstatus').textContent='Erro: '+(e.message||'tente novamente');
+  }
+}
+
+async function refreshMatch(){
+  if(!currentQ)return;
+  setStatus('ld','Atualizando...');
+  document.getElementById('ltxt').textContent='Atualizando...';
+  document.getElementById('lov').style.display='flex';
+  try{
+    const data=await callAPI(currentQ,'refresh');
+    applyData(data,{sofa:data._sofa_status||'ok',tm:data._tm_status||'ok',espn:data._espn_status||'ok',confidence:data._confidence||85});
+  }catch(e){setStatus('err','Erro ao atualizar');}
+  document.getElementById('lov').style.display='none';
+}
+
+function back(){
+  clearInterval(rotT);clearInterval(refT);
+  document.getElementById('main-ui').style.display='none';
+  document.getElementById('sui').style.display='flex';
+}
+
+async function startCam(){
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+    const v=document.getElementById('wcvid');
+    v.srcObject=s;v.style.display='block';
+    document.getElementById('camph').style.display='none';
+    document.getElementById('clive').style.display='block';
+  }catch(e){alert('Camera: '+e.message);}
+}
+
+function loadDemo(){
+  currentQ='Brasil x Argentina Copa do Mundo 2026';
+  const demo={
+    home:{name:'BRASIL',formation:'4-3-3',
+      starters:[
+        {id:358120,number:1,name:'Ederson',position:'GK'},
+        {id:770456,number:2,name:'Danilo',position:'RB'},
+        {id:225731,number:3,name:'Marquinhos',position:'CB'},
+        {id:859765,number:4,name:'G.Magalhaes',position:'CB'},
+        {id:322765,number:6,name:'Alex Sandro',position:'LB'},
+        {id:223094,number:5,name:'Casemiro',position:'CDM'},
+        {id:826678,number:8,name:'Fred',position:'CM'},
+        {id:827439,number:20,name:'Paqueta',position:'CAM'},
+        {id:947767,number:11,name:'Raphinha',position:'RW'},
+        {id:838955,number:9,name:'Richarlison',position:'ST'},
+        {id:150013,number:10,name:'Neymar Jr',position:'LW'}
+      ],
+      bench:[
+        {id:284614,number:12,name:'Weverton',position:'GK',starter:false},
+        {id:322766,number:13,name:'Militao',position:'CB',starter:false},
+        {id:985432,number:14,name:'Bremer',position:'CB',starter:false},
+        {id:864234,number:7,name:'Antony',position:'RW',starter:false},
+        {id:332451,number:15,name:'Fabinho',position:'CDM',starter:false},
+        {id:880766,number:17,name:'B.Guimaraes',position:'CM',starter:false},
+        {id:973211,number:19,name:'Martinelli',position:'LW',starter:false}
+      ]
+    },
+    away:{name:'ARGENTINA',formation:'4-3-3',
+      starters:[
+        {id:509220,number:23,name:'E.Martinez',position:'GK'},
+        {id:859899,number:26,name:'N.Molina',position:'RB'},
+        {id:831122,number:13,name:'C.Romero',position:'CB'},
+        {id:858278,number:4,name:'L.Martinez',position:'CB'},
+        {id:322987,number:3,name:'Tagliafico',position:'LB'},
+        {id:839432,number:5,name:'L.Paredes',position:'CDM'},
+        {id:845761,number:7,name:'De Paul',position:'CM'},
+        {id:943564,number:8,name:'E.Fernandez',position:'CM'},
+        {id:149881,number:11,name:'Di Maria',position:'LW'},
+        {id:843291,number:9,name:'J.Alvarez',position:'ST'},
+        {id:148440,number:10,name:'Messi',position:'RW'}
+      ],
+      bench:[
+        {id:322456,number:1,name:'F.Armani',position:'GK',starter:false},
+        {id:543210,number:6,name:'Pezzella',position:'CB',starter:false},
+        {id:934512,number:22,name:'L.Martinez',position:'ST',starter:false},
+        {id:876123,number:16,name:'T.Almada',position:'CM',starter:false},
+        {id:967832,number:20,name:'MacAllister',position:'CM',starter:false},
+        {id:1012345,number:17,name:'Garnacho',position:'LW',starter:false},
+        {id:854322,number:14,name:'Palacios',position:'CM',starter:false}
+      ]
+    },
+    score:{home:0,away:0},status:'PRE-JOGO',
+    info:'MetLife Stadium - Copa do Mundo 2026',
+    _source:'SofaScore+TM+ESPN',_confidence:95,
+    _sofa_status:'winner',_tm_status:'ok',_espn_status:'ok'
+  };
+  document.getElementById('sui').style.display='none';
+  document.getElementById('main-ui').style.display='flex';
+  document.getElementById('lov').style.display='none';
+  applyData(demo,{sofa:'winner',tm:'ok',espn:'ok',confidence:95});
+}
+
+document.getElementById('minput').addEventListener('keydown',e=>{if(e.key==='Enter')fetchMatch();});
+</script>
